@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080a">
+  <meta name="description" content="SVGE DJ — Alex Dobanda. Reggaeton, Basehall e Dembow. DJ e progetto eventi in Umbria.">
+  <title>SVGE DJ | Alex Dobanda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#08080a;--panel:#121216;--white:#f5f5f5;--muted:#a5a5ad;--red:#ff365b;--line:rgba(255,255,255,.13)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    .nav{position:absolute;z-index:5;top:0;left:0;width:100%;border-bottom:1px solid rgba(255,255,255,.12)}
+    .navin{height:82px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:900;letter-spacing:.08em}
+    .brand span{color:var(--red)}
+    .links{display:flex;gap:30px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#ddd}
+    .links a:hover{color:var(--red)}
+    .hero{min-height:760px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;position:relative;overflow:hidden;padding:125px 0 70px}
+    .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 72% 45%,rgba(255,54,91,.16),transparent 35%),linear-gradient(90deg,#08080a 0%,rgba(8,8,10,.92) 48%,rgba(8,8,10,.25) 100%);pointer-events:none;z-index:1}
+    .hero-copy{position:relative;z-index:2;padding:35px 0}
+    .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--red);font-weight:700}
+    h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(84px,13vw,176px);line-height:.78;letter-spacing:-.035em;margin:28px 0 24px;font-weight:900}
+    h1 small{display:block;color:var(--red);font-size:.38em;letter-spacing:.16em;margin:18px 0 0 7px}
+    .tagline{font-size:clamp(15px,2vw,19px);line-height:1.65;color:#d4d4d8;max-width:510px}
+    .genres{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.09em;font-size:18px;margin:27px 0 32px}
+    .genres span{color:var(--red);padding:0 7px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:0 22px;border:1px solid var(--red);background:var(--red);color:#09090b;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;transition:.2s}
+    .btn:hover{background:transparent;color:var(--white)}
+    .btn.ghost{background:transparent;color:var(--white);border-color:var(--line)}
+    .btn.ghost:hover{border-color:var(--red);color:var(--red)}
+    .hero-photo{position:absolute;right:max(0px,calc((100vw - 1160px)/2));top:0;width:53%;height:100%;z-index:0}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:grayscale(100%) contrast(1.12);opacity:.88}
+    .hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08080a 0%,transparent 42%),linear-gradient(0deg,#08080a 0%,transparent 35%)}
+    .vertical{position:absolute;right:24px;bottom:110px;writing-mode:vertical-rl;font-size:10px;letter-spacing:.25em;color:#b9b9c0;z-index:2}
+    .section{padding:105px 0;border-top:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:45px}
+    .kicker{color:var(--red);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+    h2{font-family:"Barlow Condensed",sans-serif;font-size:clamp(45px,6vw,76px);line-height:.92;text-transform:uppercase;margin:12px 0 0;letter-spacing:-.02em}
+    .intro{color:var(--muted);max-width:420px;line-height:1.7;font-size:14px}
+    .sound-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .sound{background:var(--panel);padding:30px 28px;min-height:205px;border:1px solid var(--line);position:relative;overflow:hidden}
+    .sound:after{content:"";position:absolute;width:110px;height:110px;border:1px solid rgba(255,54,91,.4);border-radius:50%;right:-42px;bottom:-45px}
+    .sound .num{font-family:"Barlow Condensed";font-size:15px;color:var(--red);letter-spacing:.12em}
+    .sound h3{font-family:"Barlow Condensed";font-size:34px;margin:25px 0 8px;letter-spacing:.03em}
+    .sound p{font-size:13px;line-height:1.65;color:var(--muted);max-width:280px}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+    .about-img{position:relative}
+    .about-img img{display:block;width:100%;max-height:580px;object-fit:cover;object-position:center 28%;filter:grayscale(100%)}
+    .about-img:after{content:"SVGE";position:absolute;bottom:-28px;right:-18px;font-family:"Barlow Condensed";font-size:76px;font-weight:900;color:var(--red);letter-spacing:.04em}
+    .about-copy p{font-size:15px;line-height:1.85;color:#c5c5cc}
+    .facts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+    .fact{border-top:1px solid var(--line);padding-top:13px}
+    .fact b{display:block;font-family:"Barlow Condensed";font-size:25px}
+    .fact span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    .mission{background:linear-gradient(120deg,rgba(255,54,91,.12),transparent 65%),#101014}
+    .mission-box{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .mission-list{list-style:none;padding:0;margin:0}
+    .mission-list li{padding:17px 0;border-bottom:1px solid var(--line);font-size:14px;color:#ddd;display:flex;gap:18px;line-height:1.55}
+    .mission-list b{font-family:"Barlow Condensed";color:var(--red);font-size:20px}
+    .mix-card{background:var(--panel);border:1px solid var(--line);padding:34px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .mix-card h3{font-family:"Barlow Condensed";font-size:34px;margin:0 0 8px}
+    .mix-card p{color:var(--muted);font-size:13px;margin:0;line-height:1.6}
+    .pill{border:1px solid rgba(255,54,91,.6);color:var(--red);padding:9px 13px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap}
+    .contact{background:#0d0d11}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+    .contact-links{display:grid;gap:12px}
+    .contact-link{border-bottom:1px solid var(--line);padding:17px 0;display:flex;justify-content:space-between;gap:15px;font-size:14px}
+    .contact-link span:first-child{color:var(--muted);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+    .contact-link:hover strong{color:var(--red)}
+    footer{padding:25px 0;border-top:1px solid var(--line);font-size:10px;letter-spacing:.1em;color:#777;text-transform:uppercase;display:flex;justify-content:space-between;gap:15px}
+    @media(max-width:800px){
+      .links{gap:14px;font-size:10px}.navin{height:70px}
+      .hero{min-height:760px;display:block;padding-top:150px}
+      .hero-photo{width:100%;right:0;opacity:.5}
+      .hero:before{background:linear-gradient(90deg,rgba(8,8,10,.95),rgba(8,8,10,.5)),linear-gradient(0deg,#08080a 0%,transparent 60%)}
+      .hero-copy{padding-top:65px}
+      .vertical{display:none}
+      .section{padding:75px 0}
+      .section-head,.about-grid,.mission-box,.contact-grid{display:grid;grid-template-columns:1fr;gap:28px}
+      .sound-grid{grid-template-columns:1fr}
+      .sound{min-height:160px}
+      .about-img{max-width:480px}
+      .mix-card{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:480px){
+      .wrap{width:min(100% - 32px,1160px)}
+      .links a:nth-child(2){display:none}
+      .brand{font-size:26px}
+      h1{font-size:92px}
+      .facts{gap:12px}
+      .contact-link{font-size:12px}
+      footer{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap navin">
+      <a class="brand" href="#home">SVGE<span>.</span></a>
+      <nav class="links" aria-label="Navigazione">
+        <a href="#sound">Sound</a><a href="#about">Profilo</a><a href="#project">Progetto</a><a href="#contact">Booking</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-photo"><img src="assets/svge-portrait.jpg" alt="Ritratto in bianco e nero di SVGE DJ alla console"></div>
+      <div class="wrap">
+        <div class="hero-copy">
+          <div class="eyebrow">DJ / Artist · Umbria, Italia</div>
+          <h1>SVGE<small>DJ</small></h1>
+          <p class="tagline">Un sound urban, diretto e pieno di energia. La selezione musicale al centro di ogni set.</p>
+          <div class="genres">REGGAETON <span>/</span> BASEHALL <span>/</span> DEMBOW</div>
+          <div class="actions">
+            <a class="btn" href="#contact">Contattami per booking</a>
+            <a class="btn ghost" href="#about">Scopri SVGE</a>
+          </div>
+        </div>
+      </div>
+      <div class="vertical">ALEX DOBANDA · 23</div>
+    </section>
+
+    <section class="section" id="sound">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">01 / Sound identity</div><h2>Tre direzioni.<br>Una sola energia.</h2></div>
+          <p class="intro">Una selezione pensata per portare ritmo, riconoscibilità e movimento. Il focus è costruire un percorso musicale coerente con il pubblico e con l’identità del locale.</p>
+        </div>
+        <div class="sound-grid">
+          <article class="sound"><div class="num">01 / LATIN</div><h3>REGGAETON</h3><p>Ritmi riconoscibili, hit e sonorità latine per creare connessione con il pubblico.</p></article>
+          <article class="sound"><div class="num">02 / URBAN</div><h3>BASEHALL</h3><p>Bassi incisivi e sonorità urban ad alta energia.</p></article>
+          <article class="sound"><div class="num">03 / CARIBBEAN</div><h3>DEMBOW</h3><p>Ritmo, movimento e atmosfera da party.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-img"><img src="assets/svge-portrait.jpg" alt="Alex Dobanda, SVGE DJ"></div>
+        <div class="about-copy">
+          <div class="kicker">02 / About the artist</div>
+          <h2>Il prossimo<br>passo è live.</h2>
+          <p>Sono Alex Dobanda, in console <strong>SVGE DJ</strong>. Da circa due anni coltivo la mia passione per il DJing e lavoro sulla selezione musicale, con un’identità orientata a Reggaeton, Basehall e Dembow.</p>
+          <p>Ora voglio portare il mio sound fuori dalla mia postazione, mettermi alla prova davanti al pubblico e costruire collaborazioni concrete con club, locali e organizzatori.</p>
+          <div class="facts">
+            <div class="fact"><b>23</b><span>Età</span></div>
+            <div class="fact"><b>UMBRIA</b><span>Base</span></div>
+            <div class="fact"><b>2 ANNI</b><span>Pratica in casa</span></div>
+            <div class="fact"><b>DDJ-FLX6</b><span>Setup attuale</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mission" id="project">
+      <div class="wrap mission-box">
+        <div>
+          <div class="kicker">03 / The vision</div>
+          <h2>Non solo una<br>consolle. Un progetto.</h2>
+          <p class="intro">Cerco una prima opportunità per dimostrare le mie capacità e crescere insieme a una realtà che voglia investire in nuove idee musicali.</p>
+        </div>
+        <ul class="mission-list">
+          <li><b>01</b><span><strong>Prima occasione live</strong><br>Un primo slot, un warm-up o una serata di prova.</span></li>
+          <li><b>02</b><span><strong>Collaborazione</strong><br>Confronto con il locale per sviluppare format e serate adatte al suo pubblico.</span></li>
+          <li><b>03</b><span><strong>Crescita e residency</strong><br>Costruire continuità, risultati e un rapporto di fiducia fino a puntare a una residency.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="mix">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">04 / Listen</div><h2>Hear the sound.</h2></div>
+          <p class="intro">Uno spazio dedicato ai mix e ai DJ set di SVGE. Il link al primo set verrà aggiunto appena disponibile.</p>
+        </div>
+        <div class="mix-card">
+          <div><h3>DJ SET / COMING SOON</h3><p>Reggaeton · Basehall · Dembow<br>Presto online: un mix per conoscere il sound di SVGE.</p></div>
+          <span class="pill">Mix in arrivo</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="kicker">05 / Booking & contact</div>
+          <h2>Let’s make<br>it loud.</h2>
+          <p class="intro">Per booking, collaborazioni, eventi e proposte di serate in Umbria.</p>
+        </div>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:alexdobanda@outlook.it"><span>Email booking</span><strong>alexdobanda@outlook.it ↗</strong></a>
+          <a class="contact-link" href="https://wa.me/393501013724" target="_blank" rel="noopener"><span>WhatsApp</span><strong>+39 350 101 3724 ↗</strong></a>
+          <a class="contact-link" href="https://www.instagram.com/alexdobandadj/" target="_blank" rel="noopener"><span>Instagram</span><strong>@alexdobandadj ↗</strong></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> SVGE DJ · Alex Dobanda</span>
+    <span>Reggaeton / Basehall / Dembow · Umbria, Italia</span>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
